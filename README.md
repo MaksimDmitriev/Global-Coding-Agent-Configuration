@@ -57,7 +57,9 @@ As of 18 November 2026, `AGENTS.md` contains the GitHub issue branching workflow
 
 The `figma-review` skill compares responsive web pages and native Android and iOS screens with their approved Figma designs. It reports implementation differences, practical UX suggestions, and verification gaps. Ask Codex to use `$figma-review` or invoke `/figma-review` in Claude Code with the screen or flow and its Figma link.
 
-The `code-review` and `project-qa` skills are empty placeholders, so the installer skips them. To enable a skill, fill in its `SKILL.md` with a `name`, a `description`, and workflow instructions, then rerun the installer. Non-empty manifests are eligible for linking; the installer does not validate their YAML or the workflow itself. See [OpenAI's skill authoring documentation](https://learn.chatgpt.com/docs/build-skills) and [Claude's skill documentation](https://code.claude.com/docs/en/skills).
+The `code-review` skill reviews a diff, pull request, or existing code path for behavior regressions, security vulnerabilities, scalability problems, and consequential test gaps. Ask Codex to use `$code-review` or invoke `/code-review` in Claude Code with the change or flow to review.
+
+The installer skips the empty `project-qa` placeholder. To enable it, fill in its `SKILL.md` with a `name`, a `description`, and workflow instructions, then rerun the installer. The installer links non-empty manifests. See [OpenAI's skill authoring documentation](https://learn.chatgpt.com/docs/build-skills) and [Claude's skill documentation](https://code.claude.com/docs/en/skills).
 
 Keep shared skill instructions independent of a particular agent. Both support the Agent Skills format, but tool names, connectors, permissions, and agent-specific metadata can differ. Install any tools a workflow requires separately and verify the skill in each agent. Keep project-specific QA commands, simulator setup, and hardware constraints in that project's own skill.
 
