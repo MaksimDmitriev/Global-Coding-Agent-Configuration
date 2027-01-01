@@ -29,6 +29,11 @@ This workflow applies to all GitHub repositories.
 - Preserve feature branch history with a dedicated merge commit.
 - Do not merge branches without explicit user authorization.
 
+## Pre-commit Privacy Check
+
+- Before committing, check the filenames and staged contents of changed files for personal information, such as local account names in machine-specific paths, personal email addresses, and postal addresses. Also check for secrets such as tokens or private keys.
+- If you find any, warn the user and stop before committing. Identify the affected file and type of information without repeating the private value.
+
 ## Implementation Scope
 
 Keep the requested outcome in view and use your judgment about what belongs in the change. Avoid changes that add churn without improving the code.
