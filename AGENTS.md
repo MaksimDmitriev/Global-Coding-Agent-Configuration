@@ -29,10 +29,11 @@ This workflow applies to all GitHub repositories.
 - Preserve feature branch history with a dedicated merge commit.
 - Do not merge branches without explicit user authorization.
 
-## Pre-commit Privacy Check
+## Checks Before Staging
 
-- Before committing, check the filenames and staged contents of changed files for personal information, such as local account names in machine-specific paths, personal email addresses, and postal addresses. Also check for secrets such as tokens or private keys.
-- If you find any, warn the user and stop before committing. Identify the affected file and type of information without repeating the private value.
+- Before staging, review the filenames and contents intended for the commit, including new untracked files and any changes already staged. Check for personal information, such as local account names in machine-specific paths, personal email addresses, and postal addresses. Also check for secrets such as tokens or private keys.
+- If you find personal information or secrets, warn the user and stop before staging or committing. Identify the affected file and type of information without repeating the private value.
+- Complete applicable code reviews, tests, and any other checks that could block the commit before staging. If a check fails or cannot be completed, report the blocker and leave the staging area untouched. If changes are made after review, rerun the affected checks before staging them.
 
 ## Implementation Scope
 
